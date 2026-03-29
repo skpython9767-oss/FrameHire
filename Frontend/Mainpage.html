@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrameHire — Hire Top Freelancers for Any Project</title>
+    <meta name="description"
+        content="FrameHire connects you with world-class freelancers. Get your projects done by skilled professionals in design, development, marketing and more.">
+
+    <!-- Google Fonts — Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+    <header id="navbar">
+        <div class="navbar-inner">
+            <a href="Mainpage.html" class="logo" id="logo">Frame<span>Hire</span></a>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#footer" class="nav-link">Contact</a>
+
+                <!-- Logged-out buttons -->
+                <div id="nav-auth-guest">
+                    <button class="btn btn-ghost" id="btn-login" onclick="openAuthModal('login')">Login</button>
+                    <button class="btn btn-primary" id="btn-register"
+                        onclick="openAuthModal('register')">Register</button>
+                </div>
+
+                <!-- Logged-in buttons (hidden by default) -->
+                <div id="nav-auth-user" style="display:none;">
+                    <a href="profile.html" class="btn btn-ghost" id="btn-profile">Profile</a>
+                    <button class="btn btn-primary" id="btn-logout" onclick="handleLogout()">Logout</button>
+                </div>
+            </nav>
+
+            <!-- Mobile hamburger -->
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══════════════════ HERO ═══════════════════ -->
+    <section class="hero" id="hero">
+        <div class="hero-particles" id="hero-particles"></div>
+        <div class="hero-content">
+            <p class="hero-badge">🚀 The #1 Freelancing Platform</p>
+            <h1>Hire Top Freelancers</h1>
+            <p class="hero-sub">
+                Connect with vetted professionals from around the world. From brand identity to full‑stack development,
+                FrameHire makes it effortless to find, hire, and collaborate with the talent you need.
+            </p>
+            <div class="hero-cta-row">
+                <button class="btn btn-cta" id="btn-get-started" onclick="openAuthModal('register')">
+                    Get Started
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </button>
+                <button class="btn btn-outline" id="btn-explore"
+                    onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+                    Explore Features
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><strong>12K+</strong><span>Freelancers</span></div>
+                <div class="stat"><strong>8K+</strong><span>Projects Done</span></div>
+                <div class="stat"><strong>99%</strong><span>Satisfaction</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ FEATURES ═══════════════════ -->
+    <section class="features" id="features">
+        <div class="section-container">
+            <p class="section-tag">Why FrameHire?</p>
+            <h2 class="section-title">Everything You Need to Succeed</h2>
+
+            <div class="features-grid">
+                <div class="feature-card" id="feature-talent">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <h3>Verified Talent</h3>
+                    <p>Every freelancer is vetted through a rigorous screening process so you only work with proven
+                        experts.</p>
+                </div>
+
+                <div class="feature-card" id="feature-payments">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+                            <line x1="1" y1="10" x2="23" y2="10" />
+                        </svg>
+                    </div>
+                    <h3>Secure Payments</h3>
+                    <p>Escrow‑backed transactions keep your money safe. Pay only when the milestone is delivered and
+                        approved.</p>
+                </div>
+
+                <div class="feature-card" id="feature-speed">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg>
+                    </div>
+                    <h3>Lightning Fast</h3>
+                    <p>Post a project and start receiving proposals within minutes. The right match is just a click
+                        away.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ HOW IT WORKS ═══════════════════ -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-container">
+            <p class="section-tag">Simple Process</p>
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-row">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Post Your Project</h3>
+                    <p>Describe what you need and set your budget. It only takes a minute.</p>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Review Proposals</h3>
+                    <p>Receive bids from skilled freelancers and compare profiles, portfolios, and ratings.</p>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Get It Done</h3>
+                    <p>Collaborate in real‑time, approve milestones, and release secure payments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ CTA BANNER ═══════════════════ -->
+    <section class="cta-banner" id="cta-banner">
+        <div class="section-container cta-inner">
+            <h2>Ready to bring your ideas to life?</h2>
+            <p>Join thousands of businesses and freelancers already thriving on FrameHire.</p>
+            <button class="btn btn-cta" onclick="openAuthModal('register')">Create Free Account</button>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <footer id="footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>Frame<span>Hire</span></h4>
+                <p>FrameHire is a modern freelancing marketplace connecting talented professionals with businesses
+                    worldwide. Quality work, delivered on time.</p>
+            </div>
+            <div class="footer-col">
+                <h5>About</h5>
+                <a href="#">Our Story</a>
+                <a href="#">Careers</a>
+                <a href="#">Press</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="footer-col">
+                <h5>Support</h5>
+                <a href="#">Help Center</a>
+                <a href="#">Trust & Safety</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-col">
+                <h5>Contact</h5>
+                <a href="mailto:hello@framehire.com">hello@framehire.com</a>
+                <a href="#">+1 (555) 234‑5678</a>
+                <div class="social-icons">
+                    <a href="#" aria-label="Twitter" class="social-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 22.43.36a9.1 9.1 0 0 1-2.88 1.1A4.52 4.52 0 0 0 11.96 4.9 12.94 12.94 0 0 1 1.64.89a4.52 4.52 0 0 0 1.4 6.04A4.5 4.5 0 0 1 .96 6.5v.06a4.52 4.52 0 0 0 3.63 4.43 4.5 4.5 0 0 1-2.04.08 4.53 4.53 0 0 0 4.22 3.14A9.06 9.06 0 0 1 0 19.54a12.85 12.85 0 0 0 6.95 2.04c8.35 0 12.92-6.92 12.92-12.93 0-.2 0-.39-.01-.58A9.22 9.22 0 0 0 23 3z" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn" class="social-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43A2.07 2.07 0 1 1 5.34 3.3a2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77A1.75 1.75 0 0 0 0 1.73v20.54A1.75 1.75 0 0 0 1.77 24h20.45A1.75 1.75 0 0 0 24 22.27V1.73A1.75 1.75 0 0 0 22.22 0z" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="GitHub" class="social-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 .5C5.37.5 0 5.78 0 12.31c0 5.21 3.44 9.64 8.2 11.21.6.11.82-.26.82-.57v-2.01c-3.34.72-4.04-1.61-4.04-1.61-.55-1.37-1.33-1.74-1.33-1.74-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.24 3.22c0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .31.21.69.82.57A12.02 12.02 0 0 0 24 12.31C24 5.78 18.63.5 12 .5z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 FrameHire. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════ AUTH MODAL ═══════════════════ -->
+    <div class="modal-overlay" id="auth-modal-overlay">
+        <div class="modal" id="auth-modal">
+            <button class="modal-close" id="modal-close" onclick="closeAuthModal()">&times;</button>
+            <div id="react-root"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+
+    <!-- React via CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel" src="App.js"></script>
+
+</body>
+
+</html>

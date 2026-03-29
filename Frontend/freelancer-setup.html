@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrameHire — Complete Your Freelancer Profile</title>
+    <meta name="description"
+        content="Set up your FrameHire freelancer profile. Share your skills, experience, and portfolio to start getting hired.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+    <header id="navbar" class="scrolled">
+        <div class="navbar-inner">
+            <a href="Mainpage.html" class="logo" id="logo">Frame<span>Hire</span></a>
+
+            <nav class="nav-links" id="nav-links">
+                <div id="nav-auth-guest" style="display:none;">
+                    <a href="Mainpage.html" class="btn btn-ghost">Login</a>
+                    <a href="Mainpage.html" class="btn btn-primary">Register</a>
+                </div>
+                <div id="nav-auth-user" style="display:none;">
+                    <a href="freelancer-dashboard.html" class="btn btn-ghost" id="btn-dashboard">Dashboard</a>
+                    <button class="btn btn-primary" id="btn-logout" onclick="handleLogout()">Logout</button>
+                </div>
+            </nav>
+
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══════════════════ SETUP FORM ═══════════════════ -->
+    <main class="setup-page">
+        <div class="setup-container">
+
+            <div class="setup-header">
+                <div class="setup-badge">🎨 Freelancer Onboarding</div>
+                <h1>Complete Your Profile</h1>
+                <p>Tell clients about yourself — your skills, experience, and the work you do best.</p>
+            </div>
+
+            <form class="setup-form" id="setup-form">
+
+                <!-- Skills -->
+                <div class="form-group">
+                    <label for="skills">Your Skills</label>
+                    <input type="text" id="skills" name="skills"
+                        placeholder="e.g. Video Editing, Motion Graphics, Color Grading" required />
+                    <span class="form-hint">Separate skills with commas</span>
+                </div>
+
+                <!-- Years of Experience -->
+                <div class="form-group">
+                    <label for="years_experience">Years of Experience</label>
+                    <input type="number" id="years_experience" name="years_experience" placeholder="e.g. 3" min="0"
+                        max="50" required />
+                </div>
+
+                <!-- Category -->
+                <div class="form-group">
+                    <label for="category">Work Category</label>
+                    <input type="text" id="category" name="category"
+                        placeholder="e.g. Video Production, Graphic Design, Web Development" required />
+                    <span class="form-hint">Main category of work you specialize in</span>
+                </div>
+
+                <!-- Bio -->
+                <div class="form-group">
+                    <label for="bio">Short Bio</label>
+                    <textarea id="bio" name="bio" rows="4"
+                        placeholder="Tell clients a bit about yourself, your expertise, and your passion…"
+                        required></textarea>
+                    <span class="form-hint">Keep it concise — 2–4 sentences works best</span>
+                </div>
+
+                <!-- Portfolio Links -->
+                <div class="form-group">
+                    <label for="portfolio_links">Portfolio Links <span class="optional-tag">Optional</span></label>
+                    <input type="text" id="portfolio_links" name="portfolio_links"
+                        placeholder="e.g. https://behance.net/mywork, https://github.com/me" />
+                    <span class="form-hint">Separate multiple links with commas</span>
+                </div>
+
+                <!-- Hourly Rate -->
+                <div class="form-group">
+                    <label for="hourly_rate">Hourly Rate (USD) <span class="optional-tag">Optional</span></label>
+                    <div class="input-prefix-wrap">
+                        <span class="input-prefix">$</span>
+                        <input type="number" id="hourly_rate" name="hourly_rate" placeholder="25" min="1" step="0.5" />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-cta setup-submit" id="setup-submit-btn">
+                    Save Profile &amp; Go to Dashboard
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </button>
+
+                <div id="setup-message" class="setup-message" style="display:none;"></div>
+            </form>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="freelancer-setup.js"></script>
+
+</body>
+
+</html>

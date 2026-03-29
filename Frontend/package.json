@@ -1,0 +1,24 @@
+{
+  "name": "framehire-frontend",
+  "version": "1.0.0",
+  "description": "FrameHire - Freelance Marketplace Frontend",
+  "main": "Mainpage.html",
+  "scripts": {
+    "start": "live-server --port=3000 --open=Mainpage.html",
+    "dev": "live-server --port=3000 --open=Mainpage.html"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "keywords": [
+    "freelance",
+    "marketplace",
+    "react"
+  ],
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrameHire — Freelancer Dashboard</title>
+    <meta name="description" content="Manage your FrameHire freelancer profile, portfolio, and pricing.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+    <header id="navbar" class="scrolled">
+        <div class="navbar-inner">
+            <a href="Mainpage.html" class="logo" id="logo">Frame<span>Hire</span></a>
+
+            <nav class="nav-links" id="nav-links">
+                <div id="nav-auth-guest" style="display:none;">
+                    <a href="Mainpage.html" class="btn btn-ghost">Login</a>
+                </div>
+                <div id="nav-auth-user" style="display:none;">
+                    <a href="freelancer-dashboard.html" class="btn btn-ghost active-nav">Dashboard</a>
+                    <button class="btn btn-primary" id="btn-logout" onclick="handleLogout()">Logout</button>
+                </div>
+            </nav>
+
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══════════════════ DASHBOARD ═══════════════════ -->
+    <main class="dashboard-page">
+        <div class="dashboard-container">
+
+            <!-- Welcome Header -->
+            <div class="dashboard-welcome" id="dashboard-welcome">
+                <div class="dashboard-avatar" id="dashboard-avatar">?</div>
+                <div class="dashboard-welcome-text">
+                    <h1 id="dash-greeting">Welcome back!</h1>
+                    <p id="dash-email" class="dash-email">Loading…</p>
+                    <span class="dash-badge">⚡ Freelancer</span>
+                </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="dash-stats-row" id="dash-stats-row">
+                <div class="dash-stat-card">
+                    <span class="ds-label">Skills</span>
+                    <span class="ds-value" id="stat-skills">—</span>
+                </div>
+                <div class="dash-stat-card">
+                    <span class="ds-label">Experience</span>
+                    <span class="ds-value" id="stat-exp">—</span>
+                </div>
+                <div class="dash-stat-card">
+                    <span class="ds-label">Hourly Rate</span>
+                    <span class="ds-value" id="stat-rate">—</span>
+                </div>
+                <div class="dash-stat-card">
+                    <span class="ds-label">Member Since</span>
+                    <span class="ds-value" id="stat-since">—</span>
+                </div>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="dash-grid">
+
+                <!-- Profile Overview -->
+                <section class="dash-card" id="dash-profile-card">
+                    <div class="dash-card-header">
+                        <h2>My Profile</h2>
+                        <button class="btn-edit" id="edit-profile-btn" onclick="toggleEditProfile()">Edit</button>
+                    </div>
+
+                    <!-- View mode -->
+                    <div id="profile-view">
+                        <div class="profile-detail-row">
+                            <span class="pd-label">Bio</span>
+                            <p class="pd-value" id="view-bio">—</p>
+                        </div>
+                        <div class="profile-detail-row">
+                            <span class="pd-label">Category</span>
+                            <p class="pd-value" id="view-category">—</p>
+                        </div>
+                        <div class="profile-detail-row">
+                            <span class="pd-label">Skills</span>
+                            <div class="skill-tags" id="view-skills"></div>
+                        </div>
+                        <div class="profile-detail-row">
+                            <span class="pd-label">Portfolio</span>
+                            <div id="view-portfolio" class="portfolio-links">—</div>
+                        </div>
+                    </div>
+
+                    <!-- Edit mode -->
+                    <div id="profile-edit" style="display:none;">
+                        <div class="form-group">
+                            <label for="edit-skills">Skills</label>
+                            <input type="text" id="edit-skills" placeholder="e.g. Video Editing, Motion Graphics" />
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-exp">Years of Experience</label>
+                            <input type="number" id="edit-exp" min="0" max="50" />
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-category">Category</label>
+                            <input type="text" id="edit-category" placeholder="e.g. Video Production, Graphic Design" />
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-bio">Bio</label>
+                            <textarea id="edit-bio" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-portfolio">Portfolio Links</label>
+                            <input type="text" id="edit-portfolio" placeholder="https://..." />
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-rate">Hourly Rate ($)</label>
+                            <input type="number" id="edit-rate" min="1" step="0.5" />
+                        </div>
+                        <div class="edit-actions">
+                            <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+                            <button class="btn btn-ghost" onclick="toggleEditProfile()">Cancel</button>
+                        </div>
+                        <div id="edit-message" class="setup-message" style="display:none;"></div>
+                    </div>
+                </section>
+
+                <!-- Portfolio / Work Samples -->
+                <section class="dash-card" id="dash-portfolio-card">
+                    <div class="dash-card-header">
+                        <h2>Portfolio &amp; Work Samples</h2>
+                        <button class="btn-edit"
+                            onclick="document.getElementById('add-project-card').scrollIntoView({behavior:'smooth'})">+
+                            Add</button>
+                    </div>
+                    <div id="projects-list" class="projects-list">
+                        <p class="empty-state">No projects added yet. Add your first one below!</p>
+                    </div>
+                </section>
+
+                <!-- Add Project -->
+                <section class="dash-card" id="add-project-card">
+                    <div class="dash-card-header">
+                        <h2>Add Project Example</h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="proj-title">Project Title</label>
+                        <input type="text" id="proj-title" placeholder="e.g. YouTube Documentary Edit" />
+                    </div>
+                    <div class="form-group">
+                        <label for="proj-desc">Description</label>
+                        <textarea id="proj-desc" rows="2"
+                            placeholder="What did you do? What was the outcome?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="proj-link">Link <span class="optional-tag">Optional</span></label>
+                        <input type="url" id="proj-link" placeholder="https://youtube.com/watch?v=..." />
+                    </div>
+                    <button class="btn btn-primary" onclick="addProject()">Add Project</button>
+                </section>
+
+                <!-- Pricing -->
+                <section class="dash-card" id="dash-pricing-card">
+                    <div class="dash-card-header">
+                        <h2>My Pricing</h2>
+                        <button class="btn-edit" onclick="toggleEditRate()">Edit</button>
+                    </div>
+                    <div id="pricing-view">
+                        <div class="pricing-display">
+                            <span class="pricing-amount" id="pricing-amount">—</span>
+                            <span class="pricing-unit">/ hour</span>
+                        </div>
+                        <p class="pricing-note">Shown to clients browsing your profile.</p>
+                    </div>
+                    <div id="pricing-edit" style="display:none;">
+                        <div class="form-group">
+                            <label for="new-rate">New Hourly Rate ($)</label>
+                            <input type="number" id="new-rate" min="1" step="0.5" placeholder="e.g. 35" />
+                        </div>
+                        <div class="edit-actions">
+                            <button class="btn btn-primary" onclick="saveRate()">Update Rate</button>
+                            <button class="btn btn-ghost" onclick="toggleEditRate()">Cancel</button>
+                        </div>
+                        <div id="rate-message" class="setup-message" style="display:none;"></div>
+                    </div>
+                </section>
+
+            </div><!-- /.dash-grid -->
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer-compact">
+        <div class="footer-bottom">
+            <p>&copy; 2026 FrameHire. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="freelancer-dashboard.js"></script>
+
+</body>
+
+</html>
